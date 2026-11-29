@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>物料手记 · Charlie</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf7f0;color:#332f2a;font:16px/1.8 system-ui,sans-serif}main{max-width:920px;margin:auto;padding:50px 5vw 80px}header{border-bottom:3px double #938770;margin-bottom:30px}h1,h2,h3{font-family:Georgia,"Songti SC","SimSun",serif}h1{font-size:clamp(40px,8vw,72px);letter-spacing:.08em;margin:0}header p{margin:0 0 18px;color:#665848}section>h2{font-size:19px;color:#656446}article{margin:18px 0;background:#fffdf8;border:1px solid #dbd3c3;border-left:5px solid #868b65;padding:clamp(18px,4vw,36px);border-radius:4px}h3{font-size:clamp(24px,4vw,33px);margin:0;line-height:1.4}.meta,figcaption{color:#706555;font-size:14px}details{border-top:1px solid #e4ded1;margin:18px 0;padding-top:12px}summary{cursor:pointer;font-weight:600}li+li{margin-top:8px}a{color:#52603b;text-underline-offset:4px}figure{margin:0}img{display:block;width:100%;height:auto;border-radius:4px}.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:16px;margin:14px 0}
+</style><main><header><h1>物料手记</h1><p>周深演唱会的手作物料与制作笔记</p></header><div id="entries" aria-live="polite">正在读取笔记…</div></main>
+<script type="module">
+const root=document.querySelector('#entries');
+function add(parent,tag,value){
+  const node=document.createElement(tag);
+  if(value) node.textContent=value;
+  parent.append(node);
+  return node;
+}
+function link(parent,label,path){
+  const url=new URL(path,location.href);
+  if(!['https:','http:'].includes(url.protocol)) return;
+  const a=add(parent,'a',label);
+  a.href=url.href;
+  return a;
+}
+function gallery(card,pictures,label){
+  if(!pictures?.length) return;
+  add(card,'h4',label);
+  const grid=add(card,'div');
+  grid.className='gallery';
+  for(const pic of pictures){
+    const fig=add(grid,'figure');
+    const a=link(fig,'',pic.src);
+    if(!a) continue;
+    const img=add(a,'img');
+    img.alt=pic.caption||label;
+    img.loading='lazy';
+    img.src=a.href;
+    if(pic.caption) add(fig,'figcaption',pic.caption);
+  }
+}
+try{
+  const response=await fetch('./good.json');
+  if(!response.ok) throw Error();
+  const entries=await response.json();
+  root.replaceChildren();
+  for(const category of new Set(entries.map(item=>item.category))){
+    const section=add(root,'section');
+    add(section,'h2',category);
+    for(const item of entries.filter(item=>item.category===category)){
+      const card=add(section,'article');
+      add(card,'h3',item.title);
+      add(card,'p',item.materials).className='meta';
+      gallery(card,item.photos,'实物图');
+      add(card,'p',item.summary);
+      if(item.notes?.length){
+        const detail=add(card,'details');
+        add(detail,'summary','制作笔记');
+        const list=add(detail,'ul');
+        item.notes.forEach(note=>add(list,'li',note));
+      }
+      gallery(card,item.assets,'素材图');
+      link(card,(item.author?item.author+' · ':'')+'查看原笔记 ↗',item.url);
+    }
+  }
+}catch{root.textContent='笔记读取失败，请刷新重试。'}
+</script></html>
