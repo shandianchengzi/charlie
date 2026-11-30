@@ -13,7 +13,12 @@
       "收到后可撕去正面保护膜。使用别人送的 NFC 前，先读取内容再决定是否打开，也可以覆盖写入自己的链接。"
     ],
     "url": "https://xhslink.cn/o/Ac6BtBXL2JJ",
-    "photos": [],
+    "photos": [
+      {
+        "src": "good-images/nfc-magnets.png",
+        "caption": "NFC 冰箱贴成品合照"
+      }
+    ],
     "assets": []
   },
   {
@@ -26,7 +31,16 @@
       "这次用的是 2 cm 厚木板，长宽各约 10 cm。"
     ],
     "url": "https://www.xiaohongshu.com/discovery/item/6af058840000000015015d39?source=webshare&xhsshare=pc_web&xsec_token=AB0xR7EtFxB22z5pqqcb8mLyiaSkf53t5qY0tJ24T49GM=&xsec_source=pc_share",
-    "photos": [],
+    "photos": [
+      {
+        "src": "good-images/jungle-coco-front.png",
+        "caption": "正面"
+      },
+      {
+        "src": "good-images/jungle-coco-back.png",
+        "caption": "背面"
+      }
+    ],
     "assets": []
   },
   {
@@ -39,7 +53,12 @@
       "原笔记记录了制作时遇到的毛边问题。想保留原木底色的话，我会避开这次用的木蜡油。"
     ],
     "url": "https://www.xiaohongshu.com/discovery/item/69f97c3a000000003601a72b?source=webshare&xhsshare=pc_web&xsec_token=ABfN5FXPd31o2SHotCn--40sdFB52wl--Tv-jss09De7g=&xsec_source=pc_share",
-    "photos": [],
+    "photos": [
+      {
+        "src": "good-images/wood-charm.png",
+        "caption": "异形木挂件实物"
+      }
+    ],
     "assets": []
   }
 ]
