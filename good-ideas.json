@@ -1,0 +1,438 @@
+[
+  {
+    "title": "巡演票根",
+    "materials": "纸品",
+    "summary": "把卡纸裁成长条，写上城市、日期和座位，沿短边画出副券线。",
+    "itemIds": [
+      "item-051",
+      "item-064",
+      "item-030"
+    ],
+    "photos": [],
+    "assets": []
+  },
+  {
+    "title": "歌单折页",
+    "materials": "纸品",
+    "summary": "从长卷纸裁一条，按歌曲数折成手风琴页，每格写一首歌。",
+    "itemIds": [
+      "item-050",
+      "item-064",
+      "item-071",
+      "item-030"
+    ],
+    "photos": [],
+    "assets": []
+  },
+  {
+    "title": "口袋场刊",
+    "materials": "纸品",
+    "summary": "把书写纸对折叠成内页，加彩色封皮，用小订书机沿折边装订。",
+    "itemIds": [
+      "item-054",
+      "item-051",
+      "item-070",
+      "item-010",
+      "item-030"
+    ],
+    "photos": [],
+    "assets": []
+  },
+  {
+    "title": "城市纪念明信片",
+    "materials": "纸品",
+    "summary": "在明信片上用彩铅画场馆轮廓，背面留给当天的观演记录。",
+    "itemIds": [
+      "item-056",
+      "item-022",
+      "item-030"
+    ],
+    "photos": [],
+    "assets": []
+  },
+  {
+    "title": "玻璃笔题字卡",
+    "materials": "纸品",
+    "summary": "把彩墨蘸在玻璃笔上，在卡纸写歌名，晾干后装袋。",
+    "itemIds": [
+      "item-025",
+      "item-023",
+      "item-051",
+      "item-078"
+    ],
+    "photos": [],
+    "assets": []
+  },
+  {
+    "title": "舞台剪影透景卡",
+    "materials": "纸品",
+    "summary": "在深色卡纸上刻出舞台剪影，背面贴另一色卡纸，让颜色从镂空处透出。",
+    "itemIds": [
+      "item-051",
+      "item-074",
+      "item-072",
+      "item-040"
+    ],
+    "photos": [],
+    "assets": []
+  },
+  {
+    "title": "翻窗猜歌卡",
+    "materials": "纸品",
+    "summary": "在上层卡纸切出三边可翻的小窗，下层写答案，只粘两层的外缘。",
+    "itemIds": [
+      "item-051",
+      "item-074",
+      "item-072",
+      "item-040",
+      "item-030"
+    ],
+    "photos": [],
+    "assets": []
+  },
+  {
+    "title": "推拉变色卡",
+    "materials": "纸品",
+    "summary": "将外层卡纸折成两侧封口的纸套并开窗，在内卡画两种灯光配色，抽动内卡切换画面。",
+    "itemIds": [
+      "item-051",
+      "item-052",
+      "item-021",
+      "item-040",
+      "item-074",
+      "item-072"
+    ],
+    "photos": [],
+    "assets": []
+  },
+  {
+    "title": "立体舞台贺卡",
+    "materials": "纸品",
+    "summary": "对折卡纸，在折边剪两条平行短缝，内推形成台阶，再贴上手绘剪影。",
+    "itemIds": [
+      "item-051",
+      "item-010",
+      "item-043",
+      "item-022"
+    ],
+    "photos": [],
+    "assets": []
+  },
+  {
+    "title": "迷你桌面立牌",
+    "materials": "纸品",
+    "summary": "把卡纸折成三角底座，接缝贴牢，正面贴上画好的人物卡。",
+    "itemIds": [
+      "item-051",
+      "item-052",
+      "item-040",
+      "item-021"
+    ],
+    "photos": [],
+    "assets": []
+  },
+  {
+    "title": "现场应援手幅",
+    "materials": "纸品",
+    "summary": "按手持宽度裁一段长卷纸，用毛笔写应援语，边缘用彩色纸胶带加固。",
+    "itemIds": [
+      "item-050",
+      "item-010",
+      "item-027",
+      "item-028",
+      "item-048"
+    ],
+    "photos": [],
+    "assets": []
+  },
+  {
+    "title": "演唱会宾果卡",
+    "materials": "纸品",
+    "summary": "在卡纸画九宫格，填入曲目或舞台元素，留给收件人现场勾选。",
+    "itemIds": [
+      "item-051",
+      "item-071",
+      "item-030"
+    ],
+    "photos": [],
+    "assets": []
+  },
+  {
+    "title": "配对记忆卡",
+    "materials": "纸品",
+    "summary": "用同色卡纸做牌背，每种图案各画两张，凑成一套装袋。",
+    "itemIds": [
+      "item-052",
+      "item-022",
+      "item-078"
+    ],
+    "photos": [],
+    "assets": []
+  },
+  {
+    "title": "旧书拼贴书签",
+    "materials": "纸品",
+    "summary": "把闲置废书的字词剪成短句，粘在长条卡纸上，用纸胶带收边。",
+    "itemIds": [
+      "item-055",
+      "item-051",
+      "item-010",
+      "item-043",
+      "item-048"
+    ],
+    "photos": [],
+    "assets": []
+  },
+  {
+    "title": "爱心书页夹",
+    "materials": "纸品",
+    "summary": "在小卡纸上画一个迷你封面，对折粘在爱心曲别针的一端。",
+    "itemIds": [
+      "item-052",
+      "item-059",
+      "item-022",
+      "item-040"
+    ],
+    "photos": [],
+    "assets": []
+  },
+  {
+    "title": "碰一碰歌单卡",
+    "materials": "数码与贴纸",
+    "summary": "将公开歌单链接写入 NFC 贴纸，贴在卡纸背面，正面手写歌单名和地址。写入和试读沿用做冰箱贴时的手机。",
+    "itemIds": [
+      "item-019",
+      "item-052",
+      "item-030"
+    ],
+    "photos": [],
+    "assets": []
+  },
+  {
+    "title": "歌单二维码贴",
+    "materials": "数码与贴纸",
+    "summary": "把歌单分享二维码排在 A4 可打印贴纸上，打印裁开，逐张试扫。",
+    "itemIds": [
+      "item-003",
+      "item-049",
+      "item-064"
+    ],
+    "photos": [],
+    "assets": []
+  },
+  {
+    "title": "巡演城市贴纸包",
+    "materials": "数码与贴纸",
+    "summary": "按同一配色排版城市名与地标，打印在贴纸上，剪开后按站装袋。",
+    "itemIds": [
+      "item-003",
+      "item-049",
+      "item-010",
+      "item-078"
+    ],
+    "photos": [],
+    "assets": []
+  },
+  {
+    "title": "手帐分装卡",
+    "materials": "数码与贴纸",
+    "summary": "把不同图案的纸胶带分别绕在小卡纸上，留出可撕起的端头。",
+    "itemIds": [
+      "item-052",
+      "item-047",
+      "item-048"
+    ],
+    "photos": [],
+    "assets": []
+  },
+  {
+    "title": "木片纪念章牌",
+    "materials": "木片与亚克力",
+    "summary": "在圆木片上雕刻城市和日期，留出边缘，再用丙烯水彩笔点色。",
+    "itemIds": [
+      "item-014",
+      "item-001",
+      "item-021"
+    ],
+    "photos": [],
+    "assets": []
+  },
+  {
+    "title": "木片翻面棋",
+    "materials": "木片与亚克力",
+    "summary": "在木片两面分别画两种符号，让同一枚棋子翻面即可换阵营。",
+    "itemIds": [
+      "item-014",
+      "item-021"
+    ],
+    "photos": [],
+    "assets": []
+  },
+  {
+    "title": "木片留言磁贴",
+    "materials": "木片与亚克力",
+    "summary": "在木片正面画表情，背面用双面胶固定磁贴，先试贴确认能承重。",
+    "itemIds": [
+      "item-014",
+      "item-021",
+      "item-016",
+      "item-040"
+    ],
+    "photos": [],
+    "assets": []
+  },
+  {
+    "title": "透明叠景卡",
+    "materials": "木片与亚克力",
+    "summary": "在透明亚克力片上画前景，另画一张可替换的卡纸背景，叠放时组合成场景。",
+    "itemIds": [
+      "item-015",
+      "item-021",
+      "item-052"
+    ],
+    "photos": [],
+    "assets": []
+  },
+  {
+    "title": "迷你亚克力桌牌",
+    "materials": "木片与亚克力",
+    "summary": "给亚克力片画上图案，把卡纸折成带凹槽的底座，试插后再固定折边。",
+    "itemIds": [
+      "item-015",
+      "item-021",
+      "item-051",
+      "item-040"
+    ],
+    "photos": [],
+    "assets": []
+  },
+  {
+    "title": "毛线流苏包挂",
+    "materials": "织物与绳结",
+    "summary": "把毛线绕在小卡纸上，扎紧顶端再剪开底部，穿入尼龙绳作挂环。",
+    "itemIds": [
+      "item-033",
+      "item-052",
+      "item-010",
+      "item-020"
+    ],
+    "photos": [],
+    "assets": []
+  },
+  {
+    "title": "钩织花朵发圈",
+    "materials": "织物与绳结",
+    "summary": "用毛线钩一朵平面小花，用预留线尾绑牢在发圈上。",
+    "itemIds": [
+      "item-033",
+      "item-034",
+      "item-061"
+    ],
+    "photos": [],
+    "assets": []
+  },
+  {
+    "title": "钩织杯垫",
+    "materials": "织物与绳结",
+    "summary": "用毛线从中心向外钩成圆片，最后用巡演主题色钩一圈边。",
+    "itemIds": [
+      "item-033",
+      "item-034",
+      "item-010"
+    ],
+    "photos": [],
+    "assets": []
+  },
+  {
+    "title": "编绳手环",
+    "materials": "织物与绳结",
+    "summary": "将不同颜色的毛线编成三股辫，两端预留系带，方便调节长度。",
+    "itemIds": [
+      "item-033",
+      "item-010"
+    ],
+    "photos": [],
+    "assets": []
+  },
+  {
+    "title": "应援棒腕绳",
+    "materials": "织物与绳结",
+    "summary": "用尼龙绳打出腕环，在自己的荧光棒挂绳孔上试装、拉紧检查。",
+    "itemIds": [
+      "item-020",
+      "item-062",
+      "item-010"
+    ],
+    "photos": [],
+    "assets": []
+  },
+  {
+    "title": "布绘应援飘带",
+    "materials": "织物与绳结",
+    "summary": "把白棉布剪成长条，用织物颜料画图案，干后系到包带或手腕上。",
+    "itemIds": [
+      "item-038",
+      "item-010",
+      "item-026",
+      "item-027"
+    ],
+    "photos": [],
+    "assets": []
+  },
+  {
+    "title": "缠花发卡",
+    "materials": "织物与绳结",
+    "summary": "用铁丝弯出花瓣骨架，缠线填色，再绕牢到发卡上，把线头和铁丝端收进背面。",
+    "itemIds": [
+      "item-036",
+      "item-037",
+      "item-005",
+      "item-006",
+      "item-057"
+    ],
+    "photos": [],
+    "assets": []
+  },
+  {
+    "title": "珠光盲袋套装",
+    "materials": "包装与交换",
+    "summary": "按袋宽裁衬卡，写上内含物，再用书标签贴纸封口并标记款式。",
+    "itemIds": [
+      "item-078",
+      "item-051",
+      "item-064",
+      "item-053",
+      "item-030"
+    ],
+    "photos": [],
+    "assets": []
+  },
+  {
+    "title": "抽签祝福袋",
+    "materials": "包装与交换",
+    "summary": "把不同祝福写在纸条上，折好后随机装进珠光袋，用同款纸胶带封口。",
+    "itemIds": [
+      "item-054",
+      "item-030",
+      "item-010",
+      "item-078",
+      "item-048"
+    ],
+    "photos": [],
+    "assets": []
+  },
+  {
+    "title": "物料交换留言册",
+    "materials": "包装与交换",
+    "summary": "用明信片做封面，将书写纸裁到同宽后装订，内页预留城市、昵称和留言栏。",
+    "itemIds": [
+      "item-056",
+      "item-054",
+      "item-064",
+      "item-069",
+      "item-030"
+    ],
+    "photos": [],
+    "assets": []
+  }
+]
