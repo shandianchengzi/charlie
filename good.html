@@ -4,7 +4,8 @@
 *{box-sizing:border-box}body{margin:0;background:#faf7f0;color:#332f2a;font:16px/1.8 system-ui,sans-serif}main{max-width:920px;margin:auto;padding:50px 5vw 80px}header{border-bottom:3px double #938770;margin-bottom:30px}h1,h2,h3{font-family:Georgia,"Songti SC","SimSun",serif}h1{font-size:clamp(40px,8vw,72px);letter-spacing:.08em;margin:0}header p{margin:0 0 18px;color:#665848}section>h2{font-size:19px;color:#656446}article{margin:18px 0;background:#fffdf8;border:1px solid #dbd3c3;border-left:5px solid #868b65;padding:clamp(18px,4vw,36px);border-radius:4px}h3{font-size:clamp(24px,4vw,33px);margin:0;line-height:1.4}.meta,figcaption{color:#706555;font-size:14px}details{border-top:1px solid #e4ded1;margin:18px 0;padding-top:12px}summary{cursor:pointer;font-weight:600}li+li{margin-top:8px}a{color:#52603b;text-underline-offset:4px}figure{margin:0}img{display:block;width:100%;height:auto;border-radius:4px}.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:16px;margin:14px 0}
 main{max-width:1600px;padding:36px clamp(16px,3vw,48px) 64px}section{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:start}section>h2{grid-column:1/-1;margin:0}article{overflow:hidden;min-width:0;margin:0;padding:0 20px 22px;border:1px solid #dbd3c3;border-radius:12px}article>h3{margin-top:20px;font-size:clamp(22px,2.2vw,34px)}.cover{position:relative;margin:0 -20px;background:#eee8dc}.cover>a{display:block;aspect-ratio:1/1}.cover img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;border-radius:0}.switcher{position:absolute;top:12px;left:12px;display:flex;gap:6px}.switcher button{font:inherit;cursor:pointer;border:1px solid #b8b49e;border-radius:20px;padding:2px 12px;background:#fffdf8;color:#41452d}.switcher [aria-pressed=true]{background:#41452d;color:white}@media(max-width:1000px){section{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:640px){section{grid-template-columns:1fr}}
 header{display:grid;grid-template-columns:1fr auto;column-gap:12px}header p{grid-column:1/-1}.repo-link{align-self:start;padding:6px 0;font-size:14px;white-space:nowrap}
-</style><main><header><h1>物料手记</h1><a class="repo-link" href="https://github.com/shandianchengzi/charlie" target="_blank" rel="noopener noreferrer">GitHub 仓库 ↗</a><p>周深演唱会的手作物料与制作笔记</p></header><div id="entries" aria-live="polite">正在读取笔记…</div></main>
+#inventory{margin-top:40px;padding-top:24px;border-top:3px double #938770;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}#inventory h3{font-size:18px;margin:0 0 8px}#inventory ul{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:0}#inventory li{margin:0;padding:2px 9px;background:#efeade;border-radius:5px}
+</style><main><header><h1>物料手记</h1><a class="repo-link" href="https://github.com/shandianchengzi/charlie" target="_blank" rel="noopener noreferrer">GitHub 仓库 ↗</a><p>周深演唱会的手作物料与制作笔记</p></header><div id="entries" aria-live="polite">正在读取笔记…</div><section id="inventory"><h2>我已有的工具和材料</h2></section></main>
 <script type="module">
 const root=document.querySelector('#entries');
 function add(parent,tag,value){
@@ -87,4 +88,15 @@ try{
     }
   }
 }catch{root.textContent='笔记读取失败，请刷新重试。'}
+const inventory=document.querySelector('#inventory');
+try{
+  const response=await fetch('./good-inventory.json');
+  if(!response.ok) throw Error();
+  for(const [category,items] of Object.entries(await response.json())){
+    const group=add(inventory,'div');
+    add(group,'h3',category);
+    const list=add(group,'ul');
+    items.forEach(item=>add(list,'li',item));
+  }
+}catch{add(inventory,'p','工具和材料清单读取失败，请刷新重试。')}
 </script></html>
