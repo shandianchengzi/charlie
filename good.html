@@ -102,6 +102,10 @@ try{
   if(!response.ok) throw Error();
   const names=new Map();
   for(const [category,items] of Object.entries(await response.json())){
+    if(category==='制作记录中用过（当前库存未确认）'){
+      for(const item of items) names.set(item.id,item.name);
+      continue;
+    }
     const group=add(inventory,'div');
     add(group,'h3',category);
     const list=add(group,'ul');
@@ -120,7 +124,10 @@ try{
   }
   for(const [work,list] of workLists){
     for(const id of work.itemIds){
-      if(names.has(id)) link(add(list,'li'),names.get(id),'#'+id);
+      if(!names.has(id)) continue;
+      const row=add(list,'li');
+      if(document.getElementById(id)) link(row,names.get(id),'#'+id);
+      else row.textContent=names.get(id);
     }
   }
 }catch{add(inventory,'p','工具和材料清单读取失败，请刷新重试。')}
