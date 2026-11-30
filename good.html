@@ -5,6 +5,7 @@
 main{max-width:1600px;padding:36px clamp(16px,3vw,48px) 64px}section{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:start}section>h2{grid-column:1/-1;margin:0}article{overflow:hidden;min-width:0;margin:0;padding:0 20px 22px;border:1px solid #dbd3c3;border-radius:12px}article>h3{margin-top:20px;font-size:clamp(22px,2.2vw,34px)}.cover{position:relative;margin:0 -20px;background:#eee8dc}.cover>a{display:block;aspect-ratio:1/1}.cover img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;border-radius:0}.switcher{position:absolute;top:12px;left:12px;display:flex;gap:6px}.switcher button{font:inherit;cursor:pointer;border:1px solid #b8b49e;border-radius:20px;padding:2px 12px;background:#fffdf8;color:#41452d}.switcher [aria-pressed=true]{background:#41452d;color:white}@media(max-width:1000px){section{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:640px){section{grid-template-columns:1fr}}
 header{display:grid;grid-template-columns:1fr auto;column-gap:12px}header p{grid-column:1/-1}.repo-link{align-self:start;padding:6px 0;font-size:14px;white-space:nowrap}
 #inventory{margin-top:40px;padding-top:24px;border-top:3px double #938770;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}#inventory h3{font-size:18px;margin:0 0 8px}#inventory ul{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:0}#inventory li{margin:0;padding:2px 9px;background:#efeade;border-radius:5px}
+#inventory details{margin:0;padding:0;border:0}#inventory summary{font-weight:inherit}:target{outline:2px solid #868b65;outline-offset:2px}
 </style><main><header><h1>物料手记</h1><a class="repo-link" href="https://github.com/shandianchengzi/charlie" target="_blank" rel="noopener noreferrer">GitHub 仓库 ↗</a><p>周深演唱会的手作物料与制作笔记</p></header><div id="entries" aria-live="polite">正在读取笔记…</div><section id="inventory"><h2>我已有的工具和材料</h2></section></main>
 <script type="module">
 const root=document.querySelector('#entries');
@@ -63,6 +64,7 @@ function cover(card,photos){
   }
   select(0);
 }
+const workLists=new Map();
 try{
   const response=await fetch('./good.json');
   if(!response.ok) throw Error();
@@ -73,6 +75,7 @@ try{
     add(section,'h2',category);
     for(const item of entries.filter(item=>item.category===category)){
       const card=add(section,'article');
+      if(item.id) card.id='work-'+item.id;
       cover(card,item.photos);
       add(card,'h3',item.title);
       add(card,'p',item.materials).className='meta';
@@ -83,6 +86,11 @@ try{
         const list=add(detail,'ul');
         item.notes.forEach(note=>add(list,'li',note));
       }
+      if(item.itemIds?.length){
+        const details=add(card,'details');
+        add(details,'summary','用到的工具和材料');
+        workLists.set(item,add(details,'ul'));
+      }
       gallery(card,item.assets,'素材图');
       link(card,(item.author?item.author+' · ':'')+'查看原笔记 ↗',item.url);
     }
@@ -92,11 +100,28 @@ const inventory=document.querySelector('#inventory');
 try{
   const response=await fetch('./good-inventory.json');
   if(!response.ok) throw Error();
+  const names=new Map();
   for(const [category,items] of Object.entries(await response.json())){
     const group=add(inventory,'div');
     add(group,'h3',category);
     const list=add(group,'ul');
-    items.forEach(item=>add(list,'li',item));
+    for(const item of items){
+      if(typeof item==='string'){add(list,'li',item);continue;}
+      names.set(item.id,item.name);
+      const row=add(list,'li');
+      row.id=item.id;
+      const works=[...workLists.keys()].filter(work=>work.itemIds.includes(item.id));
+      if(works.length){
+        const details=add(row,'details');
+        add(details,'summary',item.name);
+        for(const work of works) link(add(details,'div'),work.title,'#work-'+work.id);
+      }else row.textContent=item.name;
+    }
+  }
+  for(const [work,list] of workLists){
+    for(const id of work.itemIds){
+      if(names.has(id)) link(add(list,'li'),names.get(id),'#'+id);
+    }
   }
 }catch{add(inventory,'p','工具和材料清单读取失败，请刷新重试。')}
 </script></html>
