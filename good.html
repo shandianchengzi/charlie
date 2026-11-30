@@ -6,7 +6,8 @@ main{max-width:1600px;padding:36px clamp(16px,3vw,48px) 64px}section{display:gri
 header{display:grid;grid-template-columns:1fr auto;column-gap:12px}header p{grid-column:1/-1}.repo-link{align-self:start;padding:6px 0;font-size:14px;white-space:nowrap}
 #inventory{margin-top:40px;padding-top:24px;border-top:3px double #938770;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}#inventory h3{font-size:18px;margin:0 0 8px}#inventory ul{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:0}#inventory li{margin:0;padding:2px 9px;background:#efeade;border-radius:5px}
 #inventory details{margin:0;padding:0;border:0}#inventory summary{font-weight:inherit}:target{outline:2px solid #868b65;outline-offset:2px}
-</style><main><header><h1>物料手记</h1><a class="repo-link" href="https://github.com/shandianchengzi/charlie" target="_blank" rel="noopener noreferrer">GitHub 仓库 ↗</a><p>周深演唱会的手作物料与制作笔记</p></header><div id="entries" aria-live="polite">正在读取笔记…</div><section id="inventory"><h2>我已有的工具和材料</h2></section></main>
+#ideas{margin-top:40px;padding-top:24px;border-top:3px double #938770}
+</style><main><header><h1>物料手记</h1><a class="repo-link" href="https://github.com/shandianchengzi/charlie" target="_blank" rel="noopener noreferrer">GitHub 仓库 ↗</a><p>周深演唱会的手作物料与制作笔记</p></header><div id="entries" aria-live="polite">正在读取笔记…</div><section id="inventory"><h2>我已有的工具和材料</h2></section><section id="ideas"><h2>用现有工具和材料可以做的物料</h2></section></main>
 <script type="module">
 const root=document.querySelector('#entries');
 function add(parent,tag,value){
@@ -64,16 +65,7 @@ function cover(card,photos){
   }
   select(0);
 }
-const workLists=new Map();
-try{
-  const response=await fetch('./good.json');
-  if(!response.ok) throw Error();
-  const entries=await response.json();
-  root.replaceChildren();
-  for(const category of new Set(entries.map(item=>item.category))){
-    const section=add(root,'section');
-    add(section,'h2',category);
-    for(const item of entries.filter(item=>item.category===category)){
+function renderCard(section,item,lists){
       const card=add(section,'article');
       if(item.id) card.id='work-'+item.id;
       cover(card,item.photos);
@@ -89,18 +81,30 @@ try{
       if(item.itemIds?.length){
         const details=add(card,'details');
         add(details,'summary','用到的工具和材料');
-        workLists.set(item,add(details,'ul'));
+        lists.set(item,add(details,'ul'));
       }
       gallery(card,item.assets,'素材图');
-      link(card,(item.author?item.author+' · ':'')+'查看原笔记 ↗',item.url);
+      if(item.url) link(card,(item.author?item.author+' · ':'')+'查看原笔记 ↗',item.url);
+}
+const workLists=new Map();
+try{
+  const response=await fetch('./good.json');
+  if(!response.ok) throw Error();
+  const entries=await response.json();
+  root.replaceChildren();
+  for(const category of new Set(entries.map(item=>item.category))){
+    const section=add(root,'section');
+    add(section,'h2',category);
+    for(const item of entries.filter(item=>item.category===category)){
+      renderCard(section,item,workLists);
     }
   }
 }catch{root.textContent='笔记读取失败，请刷新重试。'}
 const inventory=document.querySelector('#inventory');
+const names=new Map();
 try{
   const response=await fetch('./good-inventory.json');
   if(!response.ok) throw Error();
-  const names=new Map();
   for(const [category,items] of Object.entries(await response.json())){
     if(category==='制作记录中用过（当前库存未确认）'){
       for(const item of items) names.set(item.id,item.name);
@@ -122,7 +126,10 @@ try{
       }else row.textContent=item.name;
     }
   }
-  for(const [work,list] of workLists){
+  fillItemLinks(workLists,names);
+}catch{add(inventory,'p','工具和材料清单读取失败，请刷新重试。')}
+function fillItemLinks(lists,names){
+  for(const [work,list] of lists){
     for(const id of work.itemIds){
       if(!names.has(id)) continue;
       const row=add(list,'li');
@@ -130,5 +137,13 @@ try{
       else row.textContent=names.get(id);
     }
   }
-}catch{add(inventory,'p','工具和材料清单读取失败，请刷新重试。')}
+}
+const ideas=document.querySelector('#ideas');
+try{
+  const response=await fetch('./good-ideas.json');
+  if(!response.ok) throw Error();
+  const lists=new Map();
+  for(const idea of await response.json()) renderCard(ideas,idea,lists);
+  fillItemLinks(lists,names);
+}catch{add(ideas,'p','创意清单读取失败，请刷新重试。')}
 </script></html>
