@@ -9,7 +9,11 @@
       "item-030"
     ],
     "photos": [],
-    "assets": []
+    "assets": [],
+    "illustration": {
+      "src": "good-images/ideas/sheet-1.png",
+      "tile": 0
+    }
   },
   {
     "title": "歌单折页",
@@ -22,7 +26,11 @@
       "item-030"
     ],
     "photos": [],
-    "assets": []
+    "assets": [],
+    "illustration": {
+      "src": "good-images/ideas/sheet-1.png",
+      "tile": 1
+    }
   },
   {
     "title": "口袋场刊",
@@ -36,7 +44,11 @@
       "item-030"
     ],
     "photos": [],
-    "assets": []
+    "assets": [],
+    "illustration": {
+      "src": "good-images/ideas/sheet-1.png",
+      "tile": 2
+    }
   },
   {
     "title": "城市纪念明信片",
@@ -48,7 +60,11 @@
       "item-030"
     ],
     "photos": [],
-    "assets": []
+    "assets": [],
+    "illustration": {
+      "src": "good-images/ideas/sheet-1.png",
+      "tile": 3
+    }
   },
   {
     "title": "玻璃笔题字卡",
@@ -61,7 +77,11 @@
       "item-078"
     ],
     "photos": [],
-    "assets": []
+    "assets": [],
+    "illustration": {
+      "src": "good-images/ideas/sheet-2.png",
+      "tile": 0
+    }
   },
   {
     "title": "舞台剪影透景卡",
@@ -74,7 +94,11 @@
       "item-040"
     ],
     "photos": [],
-    "assets": []
+    "assets": [],
+    "illustration": {
+      "src": "good-images/ideas/sheet-2.png",
+      "tile": 1
+    }
   },
   {
     "title": "翻窗猜歌卡",
@@ -88,7 +112,11 @@
       "item-030"
     ],
     "photos": [],
-    "assets": []
+    "assets": [],
+    "illustration": {
+      "src": "good-images/ideas/sheet-2.png",
+      "tile": 2
+    }
   },
   {
     "title": "推拉变色卡",
@@ -103,7 +131,11 @@
       "item-072"
     ],
     "photos": [],
-    "assets": []
+    "assets": [],
+    "illustration": {
+      "src": "good-images/ideas/sheet-2.png",
+      "tile": 3
+    }
   },
   {
     "title": "立体舞台贺卡",
@@ -116,7 +148,11 @@
       "item-022"
     ],
     "photos": [],
-    "assets": []
+    "assets": [],
+    "illustration": {
+      "src": "good-images/ideas/sheet-3.png",
+      "tile": 0
+    }
   },
   {
     "title": "迷你桌面立牌",
@@ -129,7 +165,11 @@
       "item-021"
     ],
     "photos": [],
-    "assets": []
+    "assets": [],
+    "illustration": {
+      "src": "good-images/ideas/sheet-3.png",
+      "tile": 1
+    }
   },
   {
     "title": "现场应援手幅",
@@ -143,7 +183,11 @@
       "item-048"
     ],
     "photos": [],
-    "assets": []
+    "assets": [],
+    "illustration": {
+      "src": "good-images/ideas/sheet-3.png",
+      "tile": 2
+    }
   },
   {
     "title": "演唱会宾果卡",
@@ -155,7 +199,11 @@
       "item-030"
     ],
     "photos": [],
-    "assets": []
+    "assets": [],
+    "illustration": {
+      "src": "good-images/ideas/sheet-3.png",
+      "tile": 3
+    }
   },
   {
     "title": "配对记忆卡",
@@ -167,7 +215,11 @@
       "item-078"
     ],
     "photos": [],
-    "assets": []
+    "assets": [],
+    "illustration": {
+      "src": "good-images/ideas/sheet-4.png",
+      "tile": 0
+    }
   },
   {
     "title": "旧书拼贴书签",
@@ -181,7 +233,11 @@
       "item-048"
     ],
     "photos": [],
-    "assets": []
+    "assets": [],
+    "illustration": {
+      "src": "good-images/ideas/sheet-4.png",
+      "tile": 1
+    }
   },
   {
     "title": "爱心书页夹",
@@ -194,7 +250,11 @@
       "item-040"
     ],
     "photos": [],
-    "assets": []
+    "assets": [],
+    "illustration": {
+      "src": "good-images/ideas/sheet-4.png",
+      "tile": 2
+    }
   },
   {
     "title": "碰一碰歌单卡",
@@ -206,7 +266,11 @@
       "item-030"
     ],
     "photos": [],
-    "assets": []
+    "assets": [],
+    "illustration": {
+      "src": "good-images/ideas/sheet-4.png",
+      "tile": 3
+    }
   },
   {
     "title": "歌单二维码贴",
@@ -218,7 +282,11 @@
       "item-064"
     ],
     "photos": [],
-    "assets": []
+    "assets": [],
+    "illustration": {
+      "src": "good-images/ideas/sheet-5.png",
+      "tile": 0
+    }
   },
   {
     "title": "巡演城市贴纸包",
@@ -231,7 +299,11 @@
       "item-078"
     ],
     "photos": [],
-    "assets": []
+    "assets": [],
+    "illustration": {
+      "src": "good-images/ideas/sheet-5.png",
+      "tile": 1
+    }
   },
   {
     "title": "手帐分装卡",
@@ -243,7 +315,11 @@
       "item-048"
     ],
     "photos": [],
-    "assets": []
+    "assets": [],
+    "illustration": {
+      "src": "good-images/ideas/sheet-5.png",
+      "tile": 2
+    }
   },
   {
     "title": "木片纪念章牌",
@@ -255,7 +331,11 @@
       "item-021"
     ],
     "photos": [],
-    "assets": []
+    "assets": [],
+    "illustration": {
+      "src": "good-images/ideas/sheet-5.png",
+      "tile": 3
+    }
   },
   {
     "title": "木片翻面棋",
@@ -266,7 +346,11 @@
       "item-021"
     ],
     "photos": [],
-    "assets": []
+    "assets": [],
+    "illustration": {
+      "src": "good-images/ideas/sheet-6.png",
+      "tile": 0
+    }
   },
   {
     "title": "木片留言磁贴",
@@ -279,7 +363,11 @@
       "item-040"
     ],
     "photos": [],
-    "assets": []
+    "assets": [],
+    "illustration": {
+      "src": "good-images/ideas/sheet-6.png",
+      "tile": 1
+    }
   },
   {
     "title": "透明叠景卡",
@@ -291,7 +379,11 @@
       "item-052"
     ],
     "photos": [],
-    "assets": []
+    "assets": [],
+    "illustration": {
+      "src": "good-images/ideas/sheet-6.png",
+      "tile": 2
+    }
   },
   {
     "title": "迷你亚克力桌牌",
@@ -304,7 +396,11 @@
       "item-040"
     ],
     "photos": [],
-    "assets": []
+    "assets": [],
+    "illustration": {
+      "src": "good-images/ideas/sheet-6.png",
+      "tile": 3
+    }
   },
   {
     "title": "毛线流苏包挂",
@@ -317,7 +413,11 @@
       "item-020"
     ],
     "photos": [],
-    "assets": []
+    "assets": [],
+    "illustration": {
+      "src": "good-images/ideas/sheet-7.png",
+      "tile": 0
+    }
   },
   {
     "title": "钩织花朵发圈",
@@ -329,7 +429,11 @@
       "item-061"
     ],
     "photos": [],
-    "assets": []
+    "assets": [],
+    "illustration": {
+      "src": "good-images/ideas/sheet-7.png",
+      "tile": 1
+    }
   },
   {
     "title": "钩织杯垫",
@@ -341,7 +445,11 @@
       "item-010"
     ],
     "photos": [],
-    "assets": []
+    "assets": [],
+    "illustration": {
+      "src": "good-images/ideas/sheet-7.png",
+      "tile": 2
+    }
   },
   {
     "title": "编绳手环",
@@ -352,7 +460,11 @@
       "item-010"
     ],
     "photos": [],
-    "assets": []
+    "assets": [],
+    "illustration": {
+      "src": "good-images/ideas/sheet-7.png",
+      "tile": 3
+    }
   },
   {
     "title": "应援棒腕绳",
@@ -364,7 +476,11 @@
       "item-010"
     ],
     "photos": [],
-    "assets": []
+    "assets": [],
+    "illustration": {
+      "src": "good-images/ideas/sheet-8.png",
+      "tile": 0
+    }
   },
   {
     "title": "布绘应援飘带",
@@ -377,7 +493,11 @@
       "item-027"
     ],
     "photos": [],
-    "assets": []
+    "assets": [],
+    "illustration": {
+      "src": "good-images/ideas/sheet-8.png",
+      "tile": 1
+    }
   },
   {
     "title": "缠花发卡",
@@ -391,7 +511,11 @@
       "item-057"
     ],
     "photos": [],
-    "assets": []
+    "assets": [],
+    "illustration": {
+      "src": "good-images/ideas/sheet-8.png",
+      "tile": 2
+    }
   },
   {
     "title": "珠光盲袋套装",
@@ -405,7 +529,11 @@
       "item-030"
     ],
     "photos": [],
-    "assets": []
+    "assets": [],
+    "illustration": {
+      "src": "good-images/ideas/sheet-8.png",
+      "tile": 3
+    }
   },
   {
     "title": "抽签祝福袋",
@@ -419,7 +547,11 @@
       "item-048"
     ],
     "photos": [],
-    "assets": []
+    "assets": [],
+    "illustration": {
+      "src": "good-images/ideas/sheet-9.png",
+      "tile": 0
+    }
   },
   {
     "title": "物料交换留言册",
@@ -433,6 +565,10 @@
       "item-030"
     ],
     "photos": [],
-    "assets": []
+    "assets": [],
+    "illustration": {
+      "src": "good-images/ideas/sheet-9.png",
+      "tile": 1
+    }
   }
 ]

@@ -7,6 +7,7 @@ header{display:grid;grid-template-columns:1fr auto;column-gap:12px}header p{grid
 #inventory{margin-top:40px;padding-top:24px;border-top:3px double #938770;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}#inventory h3{font-size:18px;margin:0 0 8px}#inventory ul{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:0}#inventory li{margin:0;padding:2px 9px;background:#efeade;border-radius:5px}
 #inventory details{margin:0;padding:0;border:0}#inventory summary{font-weight:inherit}:target{outline:2px solid #868b65;outline-offset:2px}
 #ideas{margin-top:40px;padding-top:24px;border-top:3px double #938770}
+.idea-cover{position:relative;overflow:hidden;aspect-ratio:1;margin:0 -20px;background:#faf7f0}.idea-cover img{position:absolute;inset:0;width:200%;max-width:none;height:200%;border-radius:0}.idea-cover figcaption{position:absolute;right:10px;bottom:10px;background:#fffdf5ed;color:#454734;border-radius:12px;padding:1px 9px;font-size:12px}
 </style><main><header><h1>物料手记</h1><a class="repo-link" href="https://github.com/shandianchengzi/charlie" target="_blank" rel="noopener noreferrer">GitHub 仓库 ↗</a><p>周深演唱会的手作物料与制作笔记</p></header><div id="entries" aria-live="polite">正在读取笔记…</div><section id="inventory"><h2>我已有的工具和材料</h2></section><section id="ideas"><h2>用现有工具和材料可以做的物料</h2></section></main>
 <script type="module">
 const root=document.querySelector('#entries');
@@ -68,7 +69,17 @@ function cover(card,photos){
 function renderCard(section,item,lists){
       const card=add(section,'article');
       if(item.id) card.id='work-'+item.id;
-      cover(card,item.photos);
+      if(!item.photos?.length && item.illustration){
+        const {src,tile}=item.illustration;
+        const figure=add(card,'figure');
+        figure.className='idea-cover';
+        const img=add(figure,'img');
+        img.loading='lazy';
+        img.alt=item.title+'制作示意';
+        img.style.transform='translate('+(-50*(tile%2))+'%, '+(-50*Math.floor(tile/2))+'%)';
+        img.src=src;
+        add(figure,'figcaption','制作示意');
+      }else cover(card,item.photos);
       add(card,'h3',item.title);
       add(card,'p',item.materials).className='meta';
       add(card,'p',item.summary);
