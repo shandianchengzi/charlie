@@ -19,7 +19,17 @@
         "caption": "NFC 冰箱贴成品合照"
       }
     ],
-    "assets": []
+    "assets": [],
+    "id": "nfc-magnets",
+    "itemIds": [
+      "item-015",
+      "item-016",
+      "item-019",
+      "item-003",
+      "item-009",
+      "item-063",
+      "item-064"
+    ]
   },
   {
     "category": "我的物料",
@@ -41,7 +51,13 @@
         "caption": "背面"
       }
     ],
-    "assets": []
+    "assets": [],
+    "id": "jungle-coco",
+    "itemIds": [
+      "item-001",
+      "item-065",
+      "item-066"
+    ]
   },
   {
     "category": "我的物料",
@@ -59,6 +75,12 @@
         "caption": "异形木挂件实物"
       }
     ],
-    "assets": []
+    "assets": [],
+    "id": "wood-charm",
+    "itemIds": [
+      "item-001",
+      "item-067",
+      "item-068"
+    ]
   }
 ]
