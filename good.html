@@ -9,14 +9,8 @@ header{display:grid;grid-template-columns:1fr auto;column-gap:12px}header p{grid
 #ideas{margin-top:40px;padding-top:24px;border-top:3px double #938770}
 .idea-cover{position:relative;overflow:hidden;aspect-ratio:1;margin:0 -20px;background:#faf7f0}.idea-cover img{position:absolute;inset:0;width:200%;max-width:none;height:200%;border-radius:0}.idea-cover figcaption{position:absolute;right:10px;bottom:10px;background:#fffdf5ed;color:#454734;border-radius:12px;padding:1px 9px;font-size:12px}
 .price{color:#8a5a1d;font-weight:600}
-#consumables{margin-top:40px;padding-top:24px;border-top:3px double #938770}#consumables h2{font-size:19px;color:#656446}.stats-summary{color:#665848}
-.stats-wrap{overflow-x:auto;background:#fffdf8;border:1px solid #dbd3c3;border-radius:12px}
-table.stats{border-collapse:collapse;width:100%;min-width:640px;font-size:15px}
-table.stats th,table.stats td{padding:8px 14px;text-align:left;border-bottom:1px solid #e4ded1;white-space:nowrap}
-table.stats th{color:#656446;font-weight:600}
-table.stats td.num,table.stats th.num{text-align:right}
-table.stats tr:last-child td{border-bottom:none}
-</style><main><header><h1>物料手记</h1><a class="repo-link" href="https://github.com/shandianchengzi/charlie" target="_blank" rel="noopener noreferrer">GitHub 仓库 ↗</a><p>周深演唱会的手作物料与制作笔记</p></header><div id="entries" aria-live="polite">正在读取笔记…</div><section id="inventory"><h2>我已有的工具和材料</h2></section><div id="consumables" aria-live="polite"></div><section id="ideas"><h2>用现有工具和材料可以做的物料</h2></section></main>
+.inv-price{color:#8a5a1d;font-weight:600}
+</style><main><header><h1>物料手记</h1><a class="repo-link" href="https://github.com/shandianchengzi/charlie" target="_blank" rel="noopener noreferrer">GitHub 仓库 ↗</a><p>周深演唱会的手作物料与制作笔记</p></header><div id="entries" aria-live="polite">正在读取笔记…</div><section id="inventory"><h2>我已有的工具和材料</h2></section><section id="ideas"><h2>用现有工具和材料可以做的物料</h2></section></main>
 <script type="module">
 const root=document.querySelector('#entries');
 function add(parent,tag,value){
@@ -122,6 +116,39 @@ try{
 }catch{root.textContent='笔记读取失败，请刷新重试。'}
 const inventory=document.querySelector('#inventory');
 const names=new Map();
+const priceMap=new Map();
+function parseCSV(text){
+  const rows=[];let row=[],field='',quoted=false;
+  text=text.replace(/^\ufeff/,'');
+  for(let i=0;i<text.length;i++){
+    const c=text[i];
+    if(quoted){
+      if(c=='"'){ if(text[i+1]=='"'){field+='"';i++;} else quoted=false; }
+      else field+=c;
+    }else if(c=='"') quoted=true;
+    else if(c==','){ row.push(field); field=''; }
+    else if(c=='\n'){ row.push(field); field=''; rows.push(row); row=[]; }
+    else if(c!='\r') field+=c;
+  }
+  if(field||row.length){ row.push(field); rows.push(row); }
+  return rows;
+}
+try{
+  const response=await fetch('./consumables.csv');
+  if(response.ok){
+    const rows=parseCSV(await response.text());
+    const head=rows.shift();
+    const idx=name=>head.indexOf(name);
+    const latest=new Map();
+    for(const r of rows){
+      const id=r[idx('inventory_id')],up=r[idx('unit_price')];
+      if(!id||!up) continue;
+      const date=r[idx('purchase_date')]||'';
+      if(!latest.has(id)||date>=latest.get(id).date) latest.set(id,{date,text:'¥'+String(parseFloat(Number(up).toFixed(4)))+'/'+(r[idx('quantity_unit')]||'个')});
+    }
+    for(const [id,v] of latest) priceMap.set(id,v.text);
+  }
+}catch{}
 try{
   const response=await fetch('./good-inventory.json');
   if(!response.ok) throw Error();
@@ -139,9 +166,11 @@ try{
       const row=add(list,'li');
       row.id=item.id;
       const works=[...workLists.keys()].filter(work=>work.itemIds.includes(item.id));
-      if(works.length){
+      const price=priceMap.get(item.id);
+      if(works.length||price){
         const details=add(row,'details');
         add(details,'summary',item.name);
+        if(price) add(details,'div','单价：'+price).className='inv-price';
         for(const work of works) link(add(details,'div'),work.title,'#work-'+work.id);
       }else row.textContent=item.name;
     }
@@ -166,81 +195,4 @@ try{
   for(const idea of await response.json()) renderCard(ideas,idea,lists);
   fillItemLinks(lists,names);
 }catch{add(ideas,'p','创意清单读取失败，请刷新重试。')}
-</script>
-<script type="module">
-const box=document.querySelector('#consumables');
-function el(tag,value,cls){
-  const node=document.createElement(tag);
-  if(value) node.textContent=value;
-  if(cls) node.className=cls;
-  box.append(node);
-  return node;
-}
-function parseCSV(text){
-  const rows=[];let row=[],field='',quoted=false;
-  text=text.replace(/^\ufeff/,'');
-  for(let i=0;i<text.length;i++){
-    const c=text[i];
-    if(quoted){
-      if(c=='"'){ if(text[i+1]=='"'){field+='"';i++;} else quoted=false; }
-      else field+=c;
-    }else if(c=='"') quoted=true;
-    else if(c==','){ row.push(field); field=''; }
-    else if(c=='\n'){ row.push(field); field=''; rows.push(row); row=[]; }
-    else if(c!='\r') field+=c;
-  }
-  if(field||row.length){ row.push(field); rows.push(row); }
-  return rows;
-}
-const money=v=>'¥'+Number(v).toFixed(2);
-const unit=v=>'¥'+String(parseFloat(Number(v).toFixed(4)));
-try{
-  const response=await fetch('./consumables.csv');
-  if(!response.ok) throw Error();
-  const rows=parseCSV(await response.text());
-  const head=rows.shift();
-  const idx=name=>head.indexOf(name);
-  const records=rows.filter(r=>r.length>1&&r[idx('record_id')]);
-  if(!records.length) throw Error();
-  const groups=new Map();
-  let totalSpend=0;
-  for(const r of records){
-    const key=r[idx('item_name')]+'\u0001'+(r[idx('spec')]||'');
-    const rec={date:r[idx('purchase_date')]||'',spec:r[idx('spec')]||'',total:parseFloat(r[idx('total_price')])||0,unitPrice:r[idx('unit_price')],platform:r[idx('platform')]||''};
-    totalSpend+=rec.total;
-    if(!groups.has(key)) groups.set(key,{name:r[idx('item_name')],spec:rec.spec,list:[]});
-    groups.get(key).list.push(rec);
-  }
-  const items=[...groups.values()].map(g=>{
-    const sorted=[...g.list].sort((a,b)=>(b.date||'').localeCompare(a.date||''));
-    const latest=sorted.find(r=>r.date)||sorted[0];
-    const withUnit=sorted.find(r=>r.unitPrice);
-    return {name:g.name,spec:g.spec,latest,unitPrice:withUnit?withUnit.unitPrice:'',count:g.list.length,spend:g.list.reduce((s,r)=>s+r.total,0)};
-  }).sort((a,b)=>(b.latest.date||'').localeCompare(a.latest.date||''));
-  el('h2','耗材价格统计');
-  el('p',`共 ${items.length} 种耗材 · ${records.length} 条购买记录 · 累计支出 ${money(totalSpend)}（价格按记账口径：云闪付红包/立减已加回，平台优惠与返现不计）`,'stats-summary');
-  const wrap=el('div',null,'stats-wrap');
-  const table=document.createElement('table');
-  table.className='stats';
-  wrap.append(table);
-  const thead=document.createElement('tr');
-  table.append(thead);
-  for(const [label,cls] of [['耗材',''],['规格',''],['最近单价','num'],['最近总价','num'],['购买次数','num'],['累计支出','num'],['最近购买','']]){
-    const th=document.createElement('th');
-    th.textContent=label;
-    if(cls) th.className=cls;
-    thead.append(th);
-  }
-  for(const item of items){
-    const tr=document.createElement('tr');
-    table.append(tr);
-    const cells=[item.name,item.spec||'—',item.unitPrice?unit(item.unitPrice):'—',money(item.latest.total),String(item.count),money(item.spend),item.latest.date||'—'];
-    cells.forEach((value,i)=>{
-      const td=document.createElement('td');
-      td.textContent=value;
-      if(i>=2&&i<=5) td.className='num';
-      tr.append(td);
-    });
-  }
-}catch{ box.textContent=''; }
 </script></html>
