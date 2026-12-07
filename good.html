@@ -144,7 +144,7 @@ try{
       const id=r[idx('inventory_id')],up=r[idx('unit_price')];
       if(!id||!up) continue;
       const date=r[idx('purchase_date')]||'';
-      if(!latest.has(id)||date>=latest.get(id).date) latest.set(id,{date,text:'¥'+String(parseFloat(Number(up).toFixed(4)))+'/'+(r[idx('quantity_unit')]||'个')});
+      if(!latest.has(id)||date>=latest.get(id).date) latest.set(id,{date,text:'¥'+String(parseFloat(Number(up).toFixed(6)))+'/'+(r[idx('quantity_unit')]||'个')});
     }
     for(const [id,v] of latest) priceMap.set(id,v.text);
   }
